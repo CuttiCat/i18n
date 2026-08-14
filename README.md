@@ -2,7 +2,9 @@
 
 Locale, region, and language utilities for CuttiCat projects — built on the built-in `Intl` API.
 
-> **Not a translation framework.** This package provides constants, normalization, locale parsing/resolution, conversions, display names, and formatting. Message loading, routing, and framework integration stay in your app.
+> **Not a translation framework.** This package provides constants, normalization, locale
+> parsing/resolution, conversions, display names, and formatting. Message loading, routing, and
+> framework integration stay in your app.
 
 ## Table of Contents
 
@@ -19,16 +21,18 @@ Locale, region, and language utilities for CuttiCat projects — built on the bu
 `@cutticat/i18n` centralizes low-level i18n helpers used across CuttiCat apps:
 
 - ISO code constants (`countryCodes`, `languageCodes`, `currencyCodes`)
-- Normalization with bundled whitelists (`normalizeCountryCode`, `normalizeLanguageCode`, `normalizeCurrencyCode`, `normalizeLocaleTag`)
+- Normalization with bundled whitelists (`normalizeCountryCode`, `normalizeLanguageCode`,
+  `normalizeCurrencyCode`, `normalizeLocaleTag`)
 - Locale parsing and closest-match resolution (`parseLocaleTag`, `getClosestLocale`)
-- Language ↔ region conversions and flag emoji (`Intl.Locale#maximize`, `@cutticat/country-code-emoji`)
+- Language ↔ region conversions and flag emoji (`Intl.Locale#maximize`,
+  `@cutticat/country-code-emoji`)
 - Localized display names (`Intl.DisplayNames`)
 - Currency formatting (`formatCurrencyWithSymbol`)
 
 ## API contract
 
 | Role | Functions | On failure |
-| :-: | :-: | :-: |
+| :---: | :---: | :---: |
 | Normalization | `normalizeCountryCode`, `normalizeLanguageCode`, `normalizeCurrencyCode`, `normalizeLocaleTag` | `undefined` |
 | Locale parsing / resolution | `parseLocaleTag`, `getClosestLocale` | `undefined` |
 | Conversion / flags | `languageToLikelyRegionCode`, `countryCodeToMainLanguageCode`, `*FlagEmoji` | `undefined` |
@@ -93,7 +97,8 @@ getClosestLocale("EN", ["en", "ru"]) // "en"
 
 ### Normalization
 
-Validates format and membership in bundled lists. Pass a custom `codes` array/set for app whitelists, or `false` to skip membership and normalize by format only.
+Validates format and membership in bundled lists. Pass a custom `codes` array/set for app
+whitelists, or `false` to skip membership and normalize by format only.
 
 - `normalizeCountryCode(code, codes?)` — uppercase alpha-2
 - `normalizeLanguageCode(code, codes?)` — lowercase alpha-2
@@ -105,7 +110,8 @@ Validates format and membership in bundled lists. Pass a custom `codes` array/se
 - `parseLocaleTag(tag)` — `{ language, region?, script? }` or `undefined`
 - `ParsedLocaleTag` — parsed fields type
 - `isLocaleInList(value, supportedLocales)` — exact-match type guard
-- `getClosestLocale(locale, supportedLocales)` — canonical tag, then language subtag, then region (exact match)
+- `getClosestLocale(locale, supportedLocales)` — canonical tag, then language subtag, then region
+  (exact match)
 
 ### Conversions and flags
 
@@ -117,7 +123,8 @@ Thin `Intl.Locale#maximize` wrappers and `@cutticat/country-code-emoji` re-expor
 - `flagEmojiToCountryCode(emoji)` — reverse lookup (re-export)
 - `languageToFlagEmoji(language)` — flag for the **likely** region of a language tag
 
-> **ICU caveat:** inferred regions/flags for language-only tags (`en`, `ru`) reflect ICU defaults. Use explicit regional tags (`en-GB`, `pt-BR`) when the UI must target a specific country.
+> **ICU caveat:** inferred regions/flags for language-only tags (`en`, `ru`) reflect ICU defaults.
+> Use explicit regional tags (`en-GB`, `pt-BR`) when the UI must target a specific country.
 
 ### Display names
 
@@ -132,7 +139,8 @@ Thin `Intl.DisplayNames` wrappers — no bundled-list validation; behavior follo
 
 ### Formatting
 
-- `formatCurrencyWithSymbol(code, options?)` — e.g. `$ (US Dollar)` (`normalizeCurrencyCode` + `getCurrencyDisplayName` + symbol map)
+- `formatCurrencyWithSymbol(code, options?)` — e.g. `$ (US Dollar)` (`normalizeCurrencyCode` +
+  `getCurrencyDisplayName` + symbol map)
 
 ## Documentation
 
