@@ -30,7 +30,7 @@ in `lib/`, tests mirror `lib/` in `tests/`, build output in `dist/`.
     - `types.ts`
     - `index.ts`
   - `normalization.ts` — normalizeCountry/Language/Currency/LocaleTag
-  - `locales.ts` — parseLocaleTag, getClosestLocale, isLocaleInList
+  - `locales.ts` — parseLocaleTag, getClosestLocale, isLocaleInList, maximizeLocale
   - `conversions.ts` — maximize mappings + flag emoji helpers
   - `display-names.ts` — Intl.DisplayNames wrappers
   - `formatting.ts` — formatCurrencyWithSymbol

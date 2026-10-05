@@ -76,3 +76,58 @@ export function isLocaleInList<T extends string>(
 ): value is T {
   return (supportedLocales as readonly string[]).includes(value)
 }
+
+/** Options for {@link maximizeLocale}. */
+export type MaximizeLocaleOptions = FullyUndefinable<{
+  /** Drop the script subtag. Defaults to `false`. */
+  noScript: boolean
+  /** Drop the region subtag. Defaults to `false`. */
+  noRegion: boolean
+  /**
+   * Joins language, script and region.
+   * A Unicode extension or private-use suffix stays hyphenated.
+   * Defaults to `"-"`.
+   */
+  separator: string
+}>
+
+/**
+ * Expands a BCP 47 tag with ICU likely subtags via `Intl.Locale#maximize`.
+ *
+ * Keeps language, script, region, and any Unicode extension or private-use
+ * suffix (`hy` → `hy-Armn-AM`). `noScript` and `noRegion` drop those subtags
+ * after expansion. `separator` joins language, script and region; the extension
+ * suffix stays hyphenated.
+ *
+ * Added script and region are ICU guesses (`en` → Latn/US, `pt` → Latn/BR).
+ * A region already present in the tag is not replaced (`en-GB` stays GB).
+ *
+ * @param tag - BCP 47 locale tag.
+ * @param options - Subtags to drop and the separator between the rest.
+ * @returns Canonical tag, or `undefined` when the input is empty or ICU rejects it.
+ *
+ * @example
+ * maximizeLocale("hy") // "hy-Armn-AM"
+ * maximizeLocale("hy", { noScript: true }) // "hy-AM"
+ * maximizeLocale("en-GB", { noScript: true }) // "en-GB"
+ * maximizeLocale("hy", { noScript: true, separator: "_" }) // "hy_AM"
+ */
+export function maximizeLocale(
+  tag: string,
+  { noScript = false, noRegion = false, separator = "-" }: Readonly<MaximizeLocaleOptions> = {}
+): string | undefined {
+  const trimmed = tag.trim()
+  if (!trimmed) return undefined
+
+  try {
+    const maximized = new Intl.Locale(trimmed).maximize()
+    const core = [maximized.language, !noScript && maximized.script, !noRegion && maximized.region]
+      .filter(Boolean)
+      .join(separator)
+    const suffix = maximized.toString().slice(maximized.baseName.length)
+
+    return `${core}${suffix}`
+  } catch {
+    return undefined
+  }
+}

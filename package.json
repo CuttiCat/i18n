@@ -3,7 +3,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "CuttiCat locale, region, and language utilities built on Intl",
   "author": "Maksim Victorovich Fomin",
   "repository": {

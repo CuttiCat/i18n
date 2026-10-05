@@ -23,7 +23,8 @@ Locale, region, and language utilities for CuttiCat projects — built on the bu
 - ISO code constants (`countryCodes`, `languageCodes`, `currencyCodes`)
 - Normalization with bundled whitelists (`normalizeCountryCode`, `normalizeLanguageCode`,
   `normalizeCurrencyCode`, `normalizeLocaleTag`)
-- Locale parsing and closest-match resolution (`parseLocaleTag`, `getClosestLocale`)
+- Locale parsing, closest-match resolution, and likely-subtag expansion (`parseLocaleTag`,
+  `getClosestLocale`, `maximizeLocale`)
 - Language ↔ region conversions and flag emoji (`Intl.Locale#maximize`,
   `@cutticat/country-code-emoji`)
 - Localized display names (`Intl.DisplayNames`)
@@ -34,7 +35,7 @@ Locale, region, and language utilities for CuttiCat projects — built on the bu
 | Role | Functions | On failure |
 | :---: | :---: | :---: |
 | Normalization | `normalizeCountryCode`, `normalizeLanguageCode`, `normalizeCurrencyCode`, `normalizeLocaleTag` | `undefined` |
-| Locale parsing / resolution | `parseLocaleTag`, `getClosestLocale` | `undefined` |
+| Locale parsing / resolution | `parseLocaleTag`, `getClosestLocale`, `maximizeLocale` | `undefined` |
 | Conversion / flags | `languageToLikelyRegionCode`, `countryCodeToMainLanguageCode`, `*FlagEmoji` | `undefined` |
 | Display / formatting | `get*DisplayName`, `formatCurrencyWithSymbol` | `undefined` |
 | Predicate | `isLocaleInList` | `false` |
@@ -65,6 +66,7 @@ import {
   getRegionDisplayName,
   languageToFlagEmoji,
   languageToLikelyRegionCode,
+  maximizeLocale,
   normalizeCountryCode,
   normalizeLocaleTag,
   parseLocaleTag,
@@ -76,6 +78,7 @@ normalizeLocaleTag("EN-us") // "en-US"
 parseLocaleTag("en-US") // { language: "en", region: "US" }
 
 languageToLikelyRegionCode("en-US") // "US"
+maximizeLocale("hy", { noScript: true, separator: "_" }) // "hy_AM"
 countryCodeToMainLanguageCode("RU") // "ru"
 
 getLanguageDisplayName("ru", { locale: "en" }) // "Russian"
@@ -112,6 +115,10 @@ whitelists, or `false` to skip membership and normalize by format only.
 - `isLocaleInList(value, supportedLocales)` — exact-match type guard
 - `getClosestLocale(locale, supportedLocales)` — canonical tag, then language subtag, then region
   (exact match)
+- `maximizeLocale(tag, options?)` — ICU likely subtags (`hy` → `hy-Armn-AM`). `noScript` and
+  `noRegion` drop those subtags (both default to false). `separator` joins the rest
+  (`"_"` → `hy_AM`); a Unicode extension or private-use suffix stays hyphenated
+- `MaximizeLocaleOptions` — `{ noScript?, noRegion?, separator? }`
 
 ### Conversions and flags
 
