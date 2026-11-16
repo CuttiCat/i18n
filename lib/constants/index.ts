@@ -1,1 +1,1 @@
-export * from "./codes/index.js"
+export * from "./codes/index.ts"

@@ -1,3 +1,3 @@
-export * from "./countries.js"
-export * from "./currencies.js"
-export * from "./languages.js"
+export * from "./countries.ts"
+export * from "./currencies.ts"
+export * from "./languages.ts"

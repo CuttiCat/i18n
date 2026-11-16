@@ -1,6 +1,6 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { getClosestLocale, isLocaleInList, maximizeLocale, parseLocaleTag } from "@/locales.js"
+import { getClosestLocale, isLocaleInList, maximizeLocale, parseLocaleTag } from "#/locales.ts"
 
 const supportedLocales = ["en", "ru"] as const
 const supportedRegionalLocales = ["en-US", "ru"] as const

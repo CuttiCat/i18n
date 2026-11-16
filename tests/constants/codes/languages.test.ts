@@ -1,6 +1,6 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { languageCodeSet, languageCodes } from "@/constants/codes/languages.js"
+import { languageCodeSet, languageCodes } from "#/constants/codes/languages.ts"
 
 test("languageCodes is a non-empty list with unique entries", () => {
   assert.ok(languageCodes.length > 150)

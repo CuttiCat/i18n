@@ -158,5 +158,5 @@ Thin `Intl.DisplayNames` wrappers — no bundled-list validation; behavior follo
 
 ## Requirements
 
-- Node.js >= 22
+- Node.js >= 24.14.0
 - Modern ICU/`Intl` support (language/region/currency/script display names)

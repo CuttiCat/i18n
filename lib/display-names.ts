@@ -1,7 +1,10 @@
 import type { FullyUndefinable } from "@cutticat/types"
 
 /** Default options for {@link getCurrencyDisplayName}, {@link getLanguageDisplayName}, {@link getRegionDisplayName}, and {@link getScriptDisplayName}. */
-export const defaultGetDisplayNameOptions = {
+export const defaultGetDisplayNameOptions: {
+  readonly locale: "en"
+  readonly style: "long"
+} = {
   locale: "en",
   style: "long",
 } as const satisfies GetDisplayNameOptions

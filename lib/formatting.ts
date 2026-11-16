@@ -3,8 +3,8 @@ import {
   defaultGetDisplayNameOptions,
   getCurrencyDisplayName,
   type GetDisplayNameOptions,
-} from "./display-names.js"
-import { normalizeCurrencyCode } from "./normalization.js"
+} from "./display-names.ts"
+import { normalizeCurrencyCode } from "./normalization.ts"
 
 /**
  * Formats a currency code with its symbol and localized display name.

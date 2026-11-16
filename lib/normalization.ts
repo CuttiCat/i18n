@@ -1,5 +1,5 @@
-import { countryCodeSet, currencyCodeSet, languageCodeSet } from "./constants/codes/index.js"
-import { isInSetOrArray, type ReadonlyArrayOrReadOnlySet } from "./internal/index.js"
+import { countryCodeSet, currencyCodeSet, languageCodeSet } from "./constants/codes/index.ts"
+import { isInSetOrArray, type ReadonlyArrayOrReadOnlySet } from "./internal/index.ts"
 
 /**
  * Normalizes a string to a known ISO 3166-1 alpha-2 country code.

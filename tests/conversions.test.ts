@@ -5,7 +5,7 @@ import {
   languageToFlagEmoji,
   languageToLikelyRegionCode,
   regionCodeToFlagEmoji,
-} from "@/conversions.js"
+} from "#/conversions.ts"
 
 test("languageToLikelyRegionCode resolves region from language tags", () => {
   assert.strictEqual(languageToLikelyRegionCode("en-US"), "US")

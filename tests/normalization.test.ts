@@ -5,7 +5,7 @@ import {
   normalizeCurrencyCode,
   normalizeLanguageCode,
   normalizeLocaleTag,
-} from "@/normalization.js"
+} from "#/normalization.ts"
 
 test("normalizeCountryCode normalizes known country codes", () => {
   assert.strictEqual(normalizeCountryCode("us"), "US")

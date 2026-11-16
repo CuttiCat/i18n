@@ -1,5 +1,5 @@
 import type { FullyUndefinable } from "@cutticat/types"
-import { unique } from "./internal/collections.js"
+import { unique } from "./internal/collections.ts"
 
 /** Parsed BCP 47 locale tag fields from {@link parseLocaleTag}. */
 export type ParsedLocaleTag = {

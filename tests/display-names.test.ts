@@ -5,7 +5,7 @@ import {
   getLanguageDisplayName,
   getRegionDisplayName,
   getScriptDisplayName,
-} from "@/display-names.js"
+} from "#/display-names.ts"
 
 test("getLanguageDisplayName returns a localized label", () => {
   assert.strictEqual(getLanguageDisplayName("en"), "English")

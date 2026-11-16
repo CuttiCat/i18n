@@ -3,10 +3,10 @@
  *
  * @packageDocumentation
  */
-export * from "./constants/index.js"
+export * from "./constants/index.ts"
 
-export * from "./conversions.js"
-export * from "./formatting.js"
-export * from "./display-names.js"
-export * from "./locales.js"
-export * from "./normalization.js"
+export * from "./conversions.ts"
+export * from "./formatting.ts"
+export * from "./display-names.ts"
+export * from "./locales.ts"
+export * from "./normalization.ts"
