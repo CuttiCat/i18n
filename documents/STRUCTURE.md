@@ -26,7 +26,7 @@ in `lib/`, tests mirror `lib/` in `tests/`, build output in `dist/`.
   - `├── currencies.ts` — ISO 4217 list + Set (ICU)
   - `└── index.ts`
   - `internal/`
-    - `collections.ts` — isInSetOrArray, unique
+    - `collections.ts` — isInSetOrArray
     - `types.ts`
     - `index.ts`
   - `normalization.ts` — normalizeCountry/Language/Currency/LocaleTag

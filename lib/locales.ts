@@ -1,5 +1,4 @@
 import type { FullyUndefinable } from "@cutticat/types"
-import { unique } from "./internal/collections.ts"
 
 /** Parsed BCP 47 locale tag fields from {@link parseLocaleTag}. */
 export type ParsedLocaleTag = {
@@ -54,7 +53,7 @@ export function getClosestLocale<T extends string>(
     ...(parsedLocale.region != null ? { region: parsedLocale.region } : {}),
   }).toString()
 
-  const candidates = unique(
+  const candidates = new Set(
     [canonicalTag, parsedLocale.language, parsedLocale.region].filter(value => value != null)
   )
 
