@@ -3,8 +3,8 @@
   "publishConfig": {
     "access": "public"
   },
-  "version": "1.2.0",
-  "description": "CuttiCat locale, region, and language utilities built on Intl",
+  "version": "2.0.0",
+  "description": "Locale, country, language and currency utilities built on Intl, plus translation file checks",
   "author": "Maksim Victorovich Fomin",
   "repository": {
     "type": "git",
@@ -19,7 +19,12 @@
     "region",
     "intl",
     "bcp47",
+    "plurals",
+    "translations",
     "iso-3166",
+    "iso-4217",
+    "currency",
+    "money",
     "cutticat"
   ],
   "type": "module",
@@ -46,8 +51,10 @@
   },
   "dependencies": {
     "@cutticat/country-code-emoji": "^1.0.3",
-    "@cutticat/types": "^1.8.0",
-    "currency-symbol-map": "^5.1.0"
+    "@cutticat/objects": "^4.3.0",
+    "@cutticat/properties": "^2.0.0",
+    "@cutticat/text": "^2.1.0",
+    "@cutticat/types": "^2.3.0"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.7",

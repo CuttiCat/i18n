@@ -1,53 +1,20 @@
 # @cutticat/i18n
 
-Locale, region, and language utilities for CuttiCat projects — built on the built-in `Intl` API.
+Countries, languages, currencies, money, and locale tags on the built-in `Intl` API, plus checks of
+translation files.
 
-> **Not a translation framework.** This package provides constants, normalization, locale
-> parsing/resolution, conversions, display names, and formatting. Message loading, routing, and
-> framework integration stay in your app.
+> **Not a translation framework.** Message loading, routing, and framework integration stay in your
+> app.
 
 ## Table of Contents
 
-- [Overview](#overview)
-- [API contract](#api-contract)
 - [Installation](#installation)
 - [Quick Start](#quick-start)
+- [Contract](#contract)
 - [API](#api)
+- [Migrating from 1.x](#migrating-from-1x)
 - [Documentation](#documentation)
 - [Requirements](#requirements)
-
-## Overview
-
-`@cutticat/i18n` centralizes low-level i18n helpers used across CuttiCat apps:
-
-- ISO code constants (`countryCodes`, `languageCodes`, `currencyCodes`)
-- Normalization with bundled whitelists (`normalizeCountryCode`, `normalizeLanguageCode`,
-  `normalizeCurrencyCode`, `normalizeLocaleTag`)
-- Locale parsing, closest-match resolution, and likely-subtag expansion (`parseLocaleTag`,
-  `getClosestLocale`, `maximizeLocale`)
-- Language ↔ region conversions and flag emoji (`Intl.Locale#maximize`,
-  `@cutticat/country-code-emoji`)
-- Localized display names (`Intl.DisplayNames`)
-- Currency formatting (`formatCurrencyWithSymbol`)
-
-## API contract
-
-| Role | Functions | On failure |
-| :---: | :---: | :---: |
-| Normalization | `normalizeCountryCode`, `normalizeLanguageCode`, `normalizeCurrencyCode`, `normalizeLocaleTag` | `undefined` |
-| Locale parsing / resolution | `parseLocaleTag`, `getClosestLocale`, `maximizeLocale` | `undefined` |
-| Conversion / flags | `languageToLikelyRegionCode`, `countryCodeToMainLanguageCode`, `*FlagEmoji` | `undefined` |
-| Display / formatting | `get*DisplayName`, `formatCurrencyWithSymbol` | `undefined` |
-| Predicate | `isLocaleInList` | `false` |
-
-Callers provide UI fallbacks explicitly, for example:
-
-```typescript
-getRegionDisplayName("DE", { locale: "en" }) ?? "DE"
-languageToFlagEmoji("en") ?? "🌐"
-getClosestLocale(header, ["en", "ru"]) ?? "en"
-normalizeCountryCode(input) ?? input
-```
 
 ## Installation
 
@@ -59,95 +26,141 @@ pnpm i @cutticat/i18n
 
 ```typescript
 import {
-  countryCodeToMainLanguageCode,
-  formatCurrencyWithSymbol,
+  formatCountryName,
+  formatLanguageName,
+  formatMoney,
   getClosestLocale,
-  getLanguageDisplayName,
-  getRegionDisplayName,
   languageToFlagEmoji,
-  languageToLikelyRegionCode,
   maximizeLocale,
   normalizeCountryCode,
-  normalizeLocaleTag,
-  parseLocaleTag,
 } from "@cutticat/i18n"
 
-normalizeCountryCode("us") // "US"
-normalizeLocaleTag("EN-us") // "en-US"
-
-parseLocaleTag("en-US") // { language: "en", region: "US" }
-
-languageToLikelyRegionCode("en-US") // "US"
+normalizeCountryCode(" us ") // "US"
+formatCountryName("DE", { withFlag: true }) // "🇩🇪 Germany"
+formatLanguageName("ru", { locale: "ru", capitalize: true }) // "Русский"
+languageToFlagEmoji("en-GB") // "🇬🇧"
+formatMoney(1234.5, "USD") // "$1,234.50"
+getClosestLocale("en-US", ["en", "ru"]) // "en"
 maximizeLocale("hy", { noScript: true, separator: "_" }) // "hy_AM"
-countryCodeToMainLanguageCode("RU") // "ru"
-
-getLanguageDisplayName("ru", { locale: "en" }) // "Russian"
-getRegionDisplayName("DE", { locale: "en" }) // "Germany"
-formatCurrencyWithSymbol("USD", { locale: "en" }) // "$ (US Dollar)"
-
-languageToFlagEmoji("en-US") // "🇺🇸"
-
-getClosestLocale("EN", ["en", "ru"]) // "en"
 ```
+
+## Contract
+
+- Bad data gives `undefined`, and the fallback is yours: `formatCountryName(code) ?? code`
+- Broken options throw a `RangeError`
+- `is*` take any value and compare exactly; `normalize*` take user input: they trim it and fix the
+  case. Other functions do not trim codes and tags
+- Names and amounts are in English unless `locale` says otherwise, whatever the machine
 
 ## API
 
-### Constants
+### Countries, languages, currencies
 
-- `countryCodes`, `countryCodeSet` — ISO 3166-1 alpha-2
-- `languageCodes`, `languageCodeSet` — ISO 639-1
-- `currencyCodes`, `currencyCodeSet` — ISO 4217 (ICU `supportedValuesOf('currency')`)
+| | Countries | Languages | Currencies |
+| --- | --- | --- | --- |
+| Codes | `countryCodes` | `languageCodes` | `currencyCodes` |
+| The same as a `Set` | `countryCodeSet` | `languageCodeSet` | `currencyCodeSet` |
+| Type | `CountryCode` | `LanguageCode` | `CurrencyCode` |
+| Check | `isCountryCode` | `isLanguageCode` | `isCurrencyCode` |
+| User input | `normalizeCountryCode` | `normalizeLanguageCode` | `normalizeCurrencyCode` |
+| Name | `formatCountryName` | `formatLanguageName` | `formatCurrencyName` |
 
-### Normalization
+The codes are ISO 3166-1 alpha-2 with `XK` for Kosovo, ISO 639-1, and the ISO 4217 codes ICU knows.
+`currencyCodes` **has currencies out of use**, such as `HRK`: give a currency picker its own list.
 
-Validates format and membership in bundled lists. Pass a custom `codes` array/set for app
-whitelists, or `false` to skip membership and normalize by format only.
+- `normalize*Code(code, codes?)` — checks the bundled list, your own `Set`, or only the format with
+  `false`
+- `format*Name(code, options?)` — options are `locale`, `style` (`long`, `short`, `narrow`), and
+  - `withFlag` for countries and languages: `🇩🇪 Germany`
+  - `withSymbol` for currencies: `$ (US Dollar)`
+  - `capitalize` for languages: `Русский` for a menu, as `Intl` gives `русский`
+- `countryCodeToFlagEmoji(code)`, `flagEmojiToCountryCode(emoji)`
+- `languageToFlagEmoji(language)` — the flag of the likely country: an ICU guess, so prefer `en-GB`
+  to `en`
+- `getCurrencySymbol(code, { locale }?)` — the narrow symbol, `$` for both `USD` and `CAD`;
+  `undefined` when there is none, as for `CHF`
+- `formatDisplayName(type, code, options?)` — names of other `Intl.DisplayNames` types, such as
+  `calendar`
 
-- `normalizeCountryCode(code, codes?)` — uppercase alpha-2
-- `normalizeLanguageCode(code, codes?)` — lowercase alpha-2
-- `normalizeCurrencyCode(code, codes?)` — uppercase alpha-3
-- `normalizeLocaleTag(tag)` — canonical BCP 47 via `Intl.Locale`
+### Money
+
+`formatMoney(amount, currency, options?)` takes a number, a bigint, or a string in whole units:
+`12.5` is twelve and a half. A string keeps every digit, so pass a decimal type as a string.
+
+- `locale` — defaults to `en`
+- `display` — `symbol` (`CA$`, default), `narrowSymbol` (`$`), `code`, or `name`
+- any other `Intl.NumberFormat` option: `trailingZeroDisplay: "stripIfInteger"` drops `.00`
+
+The spaces in the result are often no-break ones, `U+00A0` or `U+202F`: mind them in tests.
 
 ### Locales
 
-- `parseLocaleTag(tag)` — `{ language, region?, script? }` or `undefined`
-- `ParsedLocaleTag` — parsed fields type
-- `isLocaleInList(value, supportedLocales)` — exact-match type guard
-- `getClosestLocale(locale, supportedLocales)` — canonical tag, then language subtag, then region
-  (exact match)
-- `maximizeLocale(tag, options?)` — ICU likely subtags (`hy` → `hy-Armn-AM`). `noScript` and
-  `noRegion` drop those subtags (both default to false). `separator` joins the rest
-  (`"_"` → `hy_AM`); a Unicode extension or private-use suffix stays hyphenated
-- `MaximizeLocaleOptions` — `{ noScript?, noRegion?, separator? }`
+- `parseLocaleTag(tag)` — `{ language, region?, script? }`
+- `isWellFormedLocaleTag(value)` — checks the syntax, not that the language exists
+- `normalizeLocaleTag(tag)` — `EN-us` → `en-US`
+- `maximizeLocale(tag, options?)` — `hy` → `hy-Armn-AM`; `noScript`, `noRegion`, `separator`
+- `minimizeLocale(tag)` — `hy-Armn-AM` → `hy`
+- `getClosestLocale(locale, supportedLocales)` — BCP 47 lookup: `en-US` finds `en`, `zh-TW` finds
+  `zh-Hant`
+- `getLikelyCountryCode(language)`, `getLikelyLanguageCode(country)` — ICU guesses: `en` → `US`,
+  `AM` → `hy`
+- `formatScriptName(script, options?)` — `Cyrl` → `Cyrillic`
+- `getPluralRules(locale, { ordinal }?)` — cached `Intl.PluralRules`. A locale `Intl` does not know
+  gets the rules of the runtime locale
 
-### Conversions and flags
+### Translation files
 
-Thin `Intl.Locale#maximize` wrappers and `@cutticat/country-code-emoji` re-exports:
+A `MessageTree` is the content of a translation file: strings nested in groups.
 
-- `languageToLikelyRegionCode(language)` — e.g. `en` → `US`, `pt-BR` → `BR`
-- `countryCodeToMainLanguageCode(code)` — e.g. `DE` → `de`
-- `regionCodeToFlagEmoji(code)` — ISO alpha-2 → flag emoji
-- `flagEmojiToCountryCode(emoji)` — reverse lookup (re-export)
-- `languageToFlagEmoji(language)` — flag for the **likely** region of a language tag
+- `isMessageTree(value)`, `assertMessageTree(value)` — the latter throws a `TypeError` listing every
+  wrong value
+- `findMessageTreeProblems(value)` — the same list as data
+- `flattenMessageTree(tree)` — `[["form", "submit"], "Send"]` pairs
+- `parsePluralKey(key)` — `items_few` → `{ base: "items", category: "few", ordinal: false }`
+- `StripPluralSuffix<Key>` — `items_few` → `items` on types
+- `findMessageKeyProblems(treesByLocale, options)` — keys that are missing or extra compared with
+  `sourceLocale`
 
-> **ICU caveat:** inferred regions/flags for language-only tags (`en`, `ru`) reflect ICU defaults.
-> Use explicit regional tags (`en-GB`, `pt-BR`) when the UI must target a specific country.
+With `pluralSuffixes: true`, as in i18next and Payload, every locale needs its own plural forms:
 
-### Display names
+```typescript
+findMessageKeyProblems(
+  new Map([
+    ["en", { items_one: "item", items_other: "items" }],
+    ["ru", { items_one: "товар", items_few: "товара", items_other: "товара" }],
+  ]),
+  { sourceLocale: "en", pluralSuffixes: true }
+)
+// [{ kind: "missing", locale: "ru", path: ["items_many"] }]
+```
 
-Thin `Intl.DisplayNames` wrappers — no bundled-list validation; behavior follows ICU.
+The suffixes are then reserved for numbers: `gender_other` counts as a plural form too. A locale
+`Intl` does not know, such as Payload's `rs`, throws: map it to BCP 47 first.
 
-- `defaultGetDisplayNameOptions` — `{ locale: "en", style: "long" }`
-- `GetDisplayNameOptions` — `{ locale?, style? }`
-- `getLanguageDisplayName(language, options?)`
-- `getRegionDisplayName(code, options?)`
-- `getScriptDisplayName(script, options?)`
-- `getCurrencyDisplayName(code, options?)`
+## Migrating from 1.x
 
-### Formatting
+| 1.x | 2.0 |
+| --- | --- |
+| `getRegionDisplayName` | `formatCountryName` |
+| `getLanguageDisplayName` | `formatLanguageName` |
+| `getCurrencyDisplayName` | `formatCurrencyName` |
+| `getScriptDisplayName` | `formatScriptName` |
+| `formatCurrencyWithSymbol(code, options)` | `formatCurrencyName(code, { ...options, withSymbol: true })` |
+| `GetDisplayNameOptions` | `FormatNameOptions` |
+| `regionCodeToFlagEmoji` | `countryCodeToFlagEmoji` |
+| `languageToLikelyRegionCode` | `getLikelyCountryCode` |
+| `countryCodeToMainLanguageCode` | `getLikelyLanguageCode` |
+| `isLocaleInList(value, list)` | `list.includes(value)` |
+| `normalize*Code(code, array)` | `normalize*Code(code, new Set(array))` |
 
-- `formatCurrencyWithSymbol(code, options?)` — e.g. `$ (US Dollar)` (`normalizeCurrencyCode` +
-  `getCurrencyDisplayName` + symbol map)
+- `getClosestLocale` no longer matches the country of a tag, and tries its script: `zh-TW` finds
+  `zh-Hant` before `zh`
+- Only `normalize*` trim the input: pass a tag from the user through `normalizeLocaleTag`
+- `languageToFlagEmoji` no longer takes `null` or `undefined`
+- Currency symbols come from `Intl` and follow the locale; a currency outside the list gives its ICU
+  name
+- `maximizeLocale` keeps variants: `ca-ES-valencia` → `ca-Latn-ES-valencia`
+- `defaultGetDisplayNameOptions` is gone
 
 ## Documentation
 

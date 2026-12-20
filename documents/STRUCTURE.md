@@ -18,33 +18,25 @@ in `lib/`, tests mirror `lib/` in `tests/`, build output in `dist/`.
 
 - `lib/`
   - `index.ts` — Public exports
-  - `constants/`
-    - `index.ts`
-    - `codes/`
-  - `├── countries.ts` — ISO 3166-1 alpha-2 list + Set
-  - `├── languages.ts` — ISO 639-1 list + Set
-  - `├── currencies.ts` — ISO 4217 list + Set (ICU)
-  - `└── index.ts`
-  - `internal/`
-    - `collections.ts` — isInSetOrArray
-    - `types.ts`
-    - `index.ts`
-  - `normalization.ts` — normalizeCountry/Language/Currency/LocaleTag
-  - `locales.ts` — parseLocaleTag, getClosestLocale, isLocaleInList, maximizeLocale
-  - `conversions.ts` — maximize mappings + flag emoji helpers
-  - `display-names.ts` — Intl.DisplayNames wrappers
-  - `formatting.ts` — formatCurrencyWithSymbol
-- `tests/`
-  - `constants/`
-    - `codes/`
-  - `├── countries.test.ts`
-  - `├── languages.test.ts`
-  - `└── currencies.test.ts`
-  - `normalization.test.ts`
-  - `locales.test.ts`
-  - `conversions.test.ts`
-  - `display-names.test.ts`
-  - `formatting.test.ts`
+  - `countries/` — `codes.ts` (countryCodes, CountryCode), `normalization.ts`
+    (normalizeCountryCode, isCountryCode), `flags.ts` (country-code-emoji re-exports),
+    `formatting.ts` (formatCountryName)
+  - `languages/` — `codes.ts`, `normalization.ts`, `flags.ts` (languageToFlagEmoji),
+    `formatting.ts` (formatLanguageName)
+  - `currencies/` — `codes.ts`, `normalization.ts`, `symbols.ts` (getCurrencySymbol),
+    `formatting.ts` (formatCurrencyName)
+  - `money/` — `formatting.ts` (formatMoney)
+  - `locales/` — `tags.ts` (parse, check, normalize, maximize, minimize), `matching.ts`
+    (getClosestLocale), `likely-subtags.ts` (getLikelyCountryCode,
+    getLikelyLanguageCode), `plurals.ts` (getPluralRules), `formatting.ts` (formatScriptName)
+  - `messages/` — `trees.ts` (MessageTree, isMessageTree, assertMessageTree, flattenMessageTree),
+    `tree-problems.ts` (findMessageTreeProblems), `plural-keys.ts` (parsePluralKey,
+    StripPluralSuffix), `key-problems.ts` (findMessageKeyProblems)
+  - `types.ts` — FormatNameOptions, shared by the `format*Name` functions
+  - `constants.ts` — defaultLocale, not exported from the package
+  - `utils/` — `display-names.ts` (formatDisplayName, FormatDisplayNameOptions: the
+    `Intl.DisplayNames` call behind `format*Name`)
+- `tests/` — mirrors `lib/`: one test file per source file
 
 ## Root directory
 
