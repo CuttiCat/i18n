@@ -1,6 +1,6 @@
-import assert from "node:assert"
+import assert from "node:assert/strict"
 import { test } from "node:test"
-import { type LanguageCode, isLanguageCode, normalizeLanguageCode } from "#/languages/index.ts"
+import { isLanguageCode, type LanguageCode, normalizeLanguageCode } from "#/languages/index.ts"
 
 test("normalizeLanguageCode normalizes known language codes", () => {
   assert.strictEqual(normalizeLanguageCode("EN"), "en")

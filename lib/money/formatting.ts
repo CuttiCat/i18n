@@ -1,7 +1,7 @@
 import type { FullyUndefinable } from "@cutticat/types"
+import { defaultLocale } from "#/constants.ts"
 import { normalizeCurrencyCode } from "#/currencies/index.ts"
 import { isWellFormedLocaleTag } from "#/locales/index.ts"
-import { defaultLocale } from "#/constants.ts"
 
 /**
  * Options for {@link formatMoney}: the locale and how to show the currency, plus any

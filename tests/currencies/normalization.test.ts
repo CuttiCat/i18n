@@ -1,4 +1,4 @@
-import assert from "node:assert"
+import assert from "node:assert/strict"
 import { test } from "node:test"
 import { type CurrencyCode, isCurrencyCode, normalizeCurrencyCode } from "#/currencies/index.ts"
 

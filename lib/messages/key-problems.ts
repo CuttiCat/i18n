@@ -1,7 +1,7 @@
 import { formatPropertyPath, getPropertyPaths } from "@cutticat/properties"
 import type { DeepReadonly, FullyUndefinable } from "@cutticat/types"
 import { getPluralRules } from "#/locales/index.ts"
-import { parsePluralKey, type PluralKey } from "./plural-keys.ts"
+import { type PluralKey, parsePluralKey } from "./plural-keys.ts"
 import type { MessageTree } from "./trees.ts"
 
 /** A key that a locale lacks or should not have, compared with the source locale. */

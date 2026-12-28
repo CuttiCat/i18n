@@ -1,7 +1,7 @@
 import { countryCodeToFlagEmoji } from "@cutticat/country-code-emoji"
 import type { FullyUndefinable } from "@cutticat/types"
-import { formatDisplayName } from "#/utils/index.ts"
 import type { FormatNameOptions } from "#/types.ts"
+import { formatDisplayName } from "#/utils/index.ts"
 
 /** Options for {@link formatCountryName}. */
 export type FormatCountryNameOptions = FormatNameOptions &

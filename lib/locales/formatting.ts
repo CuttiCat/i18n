@@ -1,5 +1,5 @@
-import { formatDisplayName } from "#/utils/index.ts"
 import type { FormatNameOptions } from "#/types.ts"
+import { formatDisplayName } from "#/utils/index.ts"
 
 /** Options for {@link formatScriptName}. */
 export type FormatScriptNameOptions = FormatNameOptions

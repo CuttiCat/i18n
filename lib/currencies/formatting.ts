@@ -1,7 +1,7 @@
 import type { FullyUndefinable } from "@cutticat/types"
-import { formatDisplayName } from "#/utils/index.ts"
 import { defaultLocale } from "#/constants.ts"
 import type { FormatNameOptions } from "#/types.ts"
+import { formatDisplayName } from "#/utils/index.ts"
 import { getCurrencySymbol } from "./symbols.ts"
 
 /** Options for {@link formatCurrencyName}. */

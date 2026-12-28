@@ -1,8 +1,8 @@
 import { capitalize } from "@cutticat/text"
 import type { FullyUndefinable } from "@cutticat/types"
-import { formatDisplayName } from "#/utils/index.ts"
 import { defaultLocale } from "#/constants.ts"
 import type { FormatNameOptions } from "#/types.ts"
+import { formatDisplayName } from "#/utils/index.ts"
 import { languageToFlagEmoji } from "./flags.ts"
 
 /** Options for {@link formatLanguageName}. */

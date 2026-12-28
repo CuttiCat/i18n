@@ -1,4 +1,4 @@
-import assert from "node:assert"
+import assert from "node:assert/strict"
 import { test } from "node:test"
 import { assertMessageTree, flattenMessageTree, isMessageTree } from "#/messages/index.ts"
 

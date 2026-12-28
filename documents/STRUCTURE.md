@@ -72,7 +72,8 @@ in `lib/`, tests mirror `lib/` in `tests/`, build output in `dist/`.
 - **tsconfig.build.json** — extends tsconfig, `lib/` only for production build, with
   `isolatedDeclarations`
 - **tsdown.config.ts** — entry `lib/index.ts`, output `dist/`, ESM + `.d.ts`
-- **biome.json** — lint and format (Markdown formatter off)
+- **biome.json** — lint, format and import order (Markdown formatter off); the rules it
+  enforces are listed in [STYLE_GUIDE.md](STYLE_GUIDE.md#checked-by-tools)
 - **pnpm-workspace.yaml** — pnpm dependency permissions; tsdown agent skills are denied;
   `@cutticat/*` skips the one-day `minimumReleaseAge` delay, since our own CI publishes it
 - **.markdownlint.json** — Markdown line length **100** (MD013); see
